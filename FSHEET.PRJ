@@ -1,0 +1,81 @@
+; FSheet is a SpIDE project
+project "FSheet"
+version "1.0"
+type c
+forms 1
+kind documents
+multitask 1
+init sheet_start
+file "SHEET.FRM"
+file "FORMAT.FRM"
+file "CHART.FRM"
+file "FIND.FRM"
+file "ABOUT.FRM"
+file "MAIN.C"
+file "CELLS.C"
+file "FORMULA.C"
+file "FILES.C"
+file "EDIT.C"
+file "CHART.C"
+file "PORT.C"
+menu "File"
+ item "New\t^N" click=m_new
+ item "Open...\t^O" click=m_open
+ line
+ item "Save\t^S" click=m_save
+ item "Save as...\t^M" click=m_save_as
+ item "Export as CSV..." click=m_export
+ item "Print" click=m_print
+ line
+ item "Close\t^U" click=m_close
+ item "Quit\t^Q" click=m_quit
+menu "Edit"
+ item "Undo\t^Z" click=m_undo
+ item "Redo\t^Y" click=m_redo
+ line
+ item "Cut\t^X" click=m_cut
+ item "Copy\t^C" click=m_copy
+ item "Paste\t^V" click=m_paste
+ item "Address..." click=m_address
+ item "Clear\tDel" click=m_clear
+ line
+ item "Fill down\t^D" click=m_fill_down
+ item "Fill right\t^R" click=m_fill_right
+ item "Select all\t^A" click=m_all
+ line
+ item "Find...\t^F" click=m_find
+ item "Find next\t^G" click=m_next
+ item "Go to...\t^J" click=m_goto
+menu "Table"
+ item "Insert rows" click=m_insert_rows
+ item "Insert columns" click=m_insert_cols
+ item "Delete rows" click=m_delete_rows
+ item "Delete columns" click=m_delete_cols
+ line
+ item "Sum\t^T" click=m_sum
+ item "Sort upwards" click=m_sort_up
+ item "Sort downwards" click=m_sort_down
+ line
+ item "Column width..." click=m_width
+ item "Best width" click=m_best_width
+menu "Format"
+ item "Format...\t^E" click=m_format
+ line
+ item "Bold\t^B" click=m_bold
+ item "Italic\t^K" click=m_italic
+ line
+ item "General" click=m_general
+ item "Number 1,234.50" click=m_fixed
+ item "Money" click=m_money
+ item "Percent" click=m_percent
+ item "Date" click=m_date
+menu "Chart"
+ item "Bars" click=m_chart
+ item "Lines" click=m_chart
+ item "Pie" click=m_chart
+menu "Window"
+ item "Next\t^W" click=win_menu_next
+ item "Tile" click=win_menu_tile
+ item "Cascade" click=win_menu_cascade
+ line
+ item "Theme..." click=theme_choose
