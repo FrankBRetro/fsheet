@@ -142,6 +142,9 @@ class Tests(App):
         self.assertIn('C 0 0 =2*21\n', self.get('S.FSH'))
         self.assertTrue(self.get('S.CSV').startswith('42,,,,,\n,Month,Food'))
 
+    def test_two_sheets_and_a_chart(self):      # commands mean the sheet that was in front before the chart
+        self.run_('rexx 0 NEW\nrexx 0 SETCELL A1 12\nrexx 0 CHART BARS\nrexx 0 GETCELL A1\nresult =12\nrexx 0 SAVE C:\\T.FSH\nrexx 0 EXPORT C:\\T.CSV\nrexx 0 QUIT\n', EMU_REXX=1)
+
 
 if __name__ == '__main__':
     subprocess.run(['cc', '-O2', '-w', '-o', EMU, *glob.glob(SPASM + '/tests/emu/*.c'), '-lm'], check=True)

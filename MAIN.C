@@ -68,10 +68,19 @@ static int point(CONTROL *c, const char *typed, int r0, int c0, int r1, int c1, 
 
 SHEET *sheet_top(void)
 {
+    static FORM *latest;                        /* the one that was in front before the chart */
     FORM *f = form_top();
     if (f && f->data && f->drop == on_sheet_drop)
     {
+        latest = f;
         return f->data;
+    }
+    for (f = form_next(NULL); f; f = form_next(f))
+    {
+        if (f == latest && f->win && f->data && f->drop == on_sheet_drop)
+        {
+            return f->data;
+        }
     }
     for (f = form_next(NULL); f; f = form_next(f))          /* a chart is in front, for example */
     {

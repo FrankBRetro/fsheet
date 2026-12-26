@@ -37,13 +37,14 @@ test: all
 
 # for SpriNTtoMac: a 68030, everything with the keyboard, and the looks of other systems (Theme...). It has the same name as the other one
 SPIDE = spide/FSHEET.PRG
+SPIDE_CPU = 68030
 spide: $(SPIDE)
 $(SPIDE): $(SRC) $(wildcard $(LIB)/*.c $(LIB)/*.h)
 	@$(MAKE) -s -C $(SPASM) tools library
 	@mkdir -p build/spide spide
 	@cp $(SRC) build/spide/
 	cd build/spide && $(BIN)/spform "-L$(LIB)" -with=hints,keyboard,themes,looks,glass FSHEET.PRJ
-	cd build/spide && $(BIN)/spcc -m68030 @BUILD.RSP
+	cd build/spide && $(BIN)/spcc -m$(SPIDE_CPU) @BUILD.RSP
 	$(BIN)/spasm -quiet -nosym -DSTACK=$(STACK) -Ftos -tos-flags=7 -o $@ build/spide/BUILD.S
 	@ls -l $@
 
