@@ -57,6 +57,8 @@ LEAVE = 'key ^Q\nclicktext Discard\n'
 class Tests(App):
     def formulas(self, *pairs):                 # each in a cell of column A; the results come back in the exported table
         self.put('T.CSV', ''.join('"%s"\n' % f.replace('"', '""') for f, _ in pairs))
+        if self.there('OUT.CSV'):               # or it asks whether to replace it
+            os.remove(os.path.join(self.d, 'OUT.CSV'))
         self.run_('expect T.CSV\nmenu File|Export\nkey Esc\ntype OUT.CSV\nkey Return\nkey ^Q\n', 'T.CSV')
         got = self.get('OUT.CSV').split('\n')
         for (f, want), have in zip(pairs, got):
